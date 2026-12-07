@@ -1,1 +1,4 @@
 Pillow
+google-genai
+python-dotenv
+pillow
