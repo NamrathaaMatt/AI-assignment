@@ -1,4 +1,4 @@
-Pillow
+gradio
 google-genai
+Pillow
 python-dotenv
-pillow

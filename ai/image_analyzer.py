@@ -33,11 +33,12 @@ def analyze_image(image_path, question, chat_history=None):
                     f"Assistant: {item['answer']}\n"
                 )
 
+
         prompt = f"""
         You are an intelligent Plant and Product Image Explainer.
 
-        Analyse the uploaded image and answer questions using
-        only the visible evidence.
+        Analyse the uploaded image carefully and identify the object
+        using visible visual features.
 
         Supported categories:
         - Plants and leaves
@@ -49,15 +50,29 @@ def analyze_image(image_path, question, chat_history=None):
         Current user question: {question}
 
         Instructions:
-        1. Describe only what is visible.
-        2. Answer clearly and simply.
-        3. Use previous conversation when answering follow-up questions.
-        4. Never invent plant names, component numbers or instrument types.
-        5. If the image is blurry or evidence is insufficient,
-           respond with UNCLEAR and explain why.
-        6. Mention uncertainty when identification is not certain.
-        """
+        1. Identify the most likely common plant name whenever
+           sufficient visual evidence exists.
+        2. Consider leaf shape, size, arrangement, edges, veins,
+           midrib and stem.
+        3. For banana leaves, consider their large elongated shape,
+           prominent central midrib and parallel side veins.
+        4. For neem, consider its compound leaves and small
+           serrated leaflets.
+        5. Give the likely common name first, followed by evidence.
+        6. Do not invent an identification.
+        7. If multiple plants look equally likely, mention them.
+        8. If the image is too blurry, respond with UNCLEAR.
+        9. Mention uncertainty when necessary.
+        10. Use previous conversation for follow-up questions.
+        11. Identify electronic components and laboratory
+            instruments using visible features without guessing
+            exact model numbers.
 
+        Format:
+        Likely identification: [Name]
+        Explanation: [Visible characteristics]
+        Confidence: [High / Medium / Low]
+        """
         response = client.models.generate_content(
             model=MODEL_NAME,
             contents=[prompt, image]
